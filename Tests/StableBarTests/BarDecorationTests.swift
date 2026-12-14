@@ -67,6 +67,13 @@ import Testing
     #expect(clearDark.isVisible(in: .light) == true)
     #expect(clearDark.isVisible(in: .dark) == false)
 
+    let fadeIn = BackgroundFill.gradient(BackgroundGradient(colors: [
+        HexColor(light: 0xffffff00, dark: 0x00000000),
+        HexColor(light: 0xffffff80, dark: 0x00000000)
+    ]))
+    #expect(fadeIn.isVisible(in: .light) == true)
+    #expect(fadeIn.isVisible(in: .dark) == false)
+
     #expect(enabled.forWidget(insideGlassGroup: true).widgets == false)
     #expect(enabled.forWidget(insideGlassGroup: true).popups == true)
     #expect(enabled.forWidget(insideGlassGroup: false).widgets == true)

@@ -105,7 +105,10 @@ extension EnvironmentValues {
 
 extension BackgroundFill {
     func isVisible(in scheme: ColorScheme) -> Bool {
-        (scheme == .dark ? firstColor.dark : firstColor.light) & 0xff > 0
+        switch self {
+        case let .color(color): (scheme == .dark ? color.dark : color.light) & 0xff > 0
+        case let .gradient(gradient): gradient.colors.contains { (scheme == .dark ? $0.dark : $0.light) & 0xff > 0 }
+        }
     }
 }
 
